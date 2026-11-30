@@ -1,0 +1,2 @@
+self.addEventListener('push',e=>{let p={};try{p=e.data.json()}catch{}e.waitUntil(self.registration.showNotification(p.title||'LPC Tournament',{body:p.body||'New tournament announcement',icon:'./icon-192.png',badge:'./icon-192.png'}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(async list=>{for(const c of list){if(c.url.startsWith(self.registration.scope)){await c.focus();return}}return clients.openWindow(self.registration.scope)}))});
