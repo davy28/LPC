@@ -13,6 +13,9 @@ Open index.html in Chrome or Safari. Empty config.js enables local demo mode; da
 5. In Vercel project Settings > Domains add your chosen domain/subdomain. At your DNS provider add the exact record Vercel displays. Wait for verification and HTTPS.
 6. Test in two browsers: public views, admin login, score saving, draw locks and synchronization. App polls every 2.5 seconds; no live project was tested.
 
+## Prediction game
+Run `predictions.sql` once in the Supabase SQL Editor. Anyone can pick champion, runner-up and 3rd place (5/3/2 points) until first serve, Sat 12 Dec 09:00 MYT; the database enforces the deadline and hides picks until then. One pick per device, editable until the deadline; names are unique. Admins can see and remove picks.
+
 ## Tournament rules
 - 8 teams, two groups of 4 (one official random draw), round robin. Group games: single game, rally to 15, sudden death at 14-14 (15-14 wins).
 - Group ranking: wins, then head-to-head for a two-way tie on wins (can be switched off in Admin), then point difference/points scored (order set in Admin), then the referee's tie order.
