@@ -14,12 +14,12 @@ Open index.html in Chrome or Safari. Empty config.js enables local demo mode; da
 6. Test in two browsers: public views, admin login, score saving, draw locks and synchronization. App polls every 2.5 seconds; no live project was tested.
 
 ## Prediction game
-Run `predictions.sql`, `predictions-v2.sql`, then `predictions-v3.sql`, once each in the Supabase SQL Editor. Players rank all 8 teams (1st-8th) until the official group draw (or Sat 12 Dec 09:00 MYT at the latest); the database enforces this and hides picks until then. A tournament reset reopens predictions. Scoring per team: 3 points for the exact place, 1 point for one place off (max 24). One pick per device, editable until the deadline; names are unique. Admins can see and remove picks.
+Run `predictions.sql`, `predictions-v2.sql`, `predictions-v3.sql`, then `predictions-v4.sql`, once each in the Supabase SQL Editor. Players rank all 8 teams (1st-8th) until the official group draw (or Sat 12 Dec 10:00 MYT at the latest); the database enforces this and hides picks until then. A tournament reset reopens predictions. Scoring per team: 3 points for the exact place, 1 point for one place off (max 24). One pick per device, editable until the deadline; names are unique. Admins can see and remove picks.
 
 ## Tournament rules
 - 8 teams, two groups of 4 (one official random draw), round robin. Group games: single game, rally to 15, sudden death at 14-14 (15-14 wins).
 - Group ranking: wins, then head-to-head for a two-way tie on wins (can be switched off in Admin), then point difference/points scored (order set in Admin), then the referee's tie order.
 - Top 2 of each group go to the upper bracket, bottom 2 to the lower bracket. Final-stage draw modes: Seeded (A1 v B2, B1 v A2, A3 v B4, B3 v A4), cross-group random, or fully random.
 - M1-M2 upper R1, M3-M4 lower R1, M5-M6 second chance (upper loser v lower winner), M7 = W1 v W6, M8 = W2 v W5 (no semifinal rematch), M9 grand final. Semis and final best of 3.
-- Placement games, single game, on court 2 during the grand final: M10 7th/8th (lower R1 losers, 12:00), M11 5th/6th (second-chance losers, 12:15), M12 3rd place (semifinal losers, 12:30).
+- Placement games, single game, on court 2 during the grand final: M10 7th/8th (lower R1 losers, 13:00), M11 5th/6th (second-chance losers, 13:15), M12 3rd place (semifinal losers, 13:30).
 - Admins can clear a result, correct group results after the final draw (if rankings change, the final draw reopens and knockout results are cleared), edit match times, and see a change history. Score validation is client-side.
