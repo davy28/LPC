@@ -14,7 +14,7 @@ Open index.html in Chrome or Safari. Empty config.js enables local demo mode; da
 6. Test in two browsers: public views, admin login, score saving, draw locks and synchronization. App polls every 2.5 seconds; no live project was tested.
 
 ## Prediction game
-Run `predictions.sql` once in the Supabase SQL Editor. Anyone can pick champion, runner-up and 3rd place (5/3/2 points) until first serve, Sat 12 Dec 09:00 MYT; the database enforces the deadline and hides picks until then. One pick per device, editable until the deadline; names are unique. Admins can see and remove picks.
+Run `predictions.sql`, then `predictions-v2.sql`, once each in the Supabase SQL Editor. Players rank all 8 teams (1st-8th) until first serve, Sat 12 Dec 09:00 MYT; the database enforces the deadline and hides picks until then. Scoring per team: 3 points for the exact place, 1 point for one place off (max 24). One pick per device, editable until the deadline; names are unique. Admins can see and remove picks.
 
 ## Tournament rules
 - 8 teams, two groups of 4 (one official random draw), round robin. Group games: single game, rally to 15, sudden death at 14-14 (15-14 wins).
