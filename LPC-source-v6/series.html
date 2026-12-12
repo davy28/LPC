@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b0e0c"><title>LPC Rotation Series</title>
+<style>
+:root{color-scheme:dark;--lime:#baff39;--bg:#0b0e0c;--panel:#151a17;--muted:#a0aaa2;--line:#303a32;--t1:#ffcf4a;--t2:#7cc7ff;--t3:#c9a7ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f7f2;font:15px system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;background:#0b0e0cf5;border-bottom:1px solid var(--line);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}header strong{font-size:22px;color:var(--lime);letter-spacing:-1px}header small{color:var(--muted);margin-right:auto}
+main{max-width:1100px;margin:auto;padding:24px 18px 100px}nav{display:flex;gap:8px;overflow:auto;padding:10px 5%;border-bottom:1px solid var(--line)}
+button,input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:9px;padding:10px;background:#202820;color:white}button{cursor:pointer;font-weight:650}button:hover,button.active{border-color:var(--lime);color:var(--lime)}button.primary{background:var(--lime);color:#0b1600;border:0}button:disabled{opacity:.4;cursor:not-allowed}button.danger{border-color:#6b2a2a;color:#ff9b9b}
+h1{font-size:clamp(30px,5.5vw,56px);line-height:1;letter-spacing:-.05em;margin:14px 0}h2{font-size:23px;letter-spacing:-.025em;margin:28px 0 12px}h3{margin:0 0 12px}p,small{color:var(--muted)}
+.hero{border:1px solid #425b2a;background:radial-gradient(ellipse at top right,#293f13,transparent 65%),#131a13;padding:26px;border-radius:20px}.tag{font-size:12px;letter-spacing:2px;color:var(--lime);font-weight:bold}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;margin:14px 0}.notice{border-left:3px solid var(--lime);padding:10px 14px;background:#1b2515;margin:12px 0;color:#d9e5cf}.notice.warn{border-color:#ff6b6b;background:#2a1414;color:#ffd0d0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px;background:#101410}.seg button{border:0;padding:8px 14px;background:none}.seg button.active{background:var(--lime);color:#0b1600}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow:auto}
+.tier{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;border-radius:6px;font-size:11px;font-weight:800;color:#0b0e0c;margin-left:6px;vertical-align:1px}.tier.t1{background:var(--t1)}.tier.t2{background:var(--t2)}.tier.t3{background:var(--t3)}
+.round{margin:22px 0}.round-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.round-head h3{margin:0}.wave{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:10px 0}
+.match{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#111511}.match.me{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime) inset}.match.now{background:#1d2712;border-color:var(--lime)}.match-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px;letter-spacing:.3px}
+.side{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}.side+.side{border-top:1px dashed #2a332c}.side .who{min-width:0;overflow-wrap:anywhere}.side b.pts{font-size:20px;font-variant-numeric:tabular-nums}.side.win .who,.side.win b.pts{color:var(--lime)}.sitout{font-size:13px;color:var(--muted);margin:4px 0 0}
+.entry{display:flex;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.entry input{width:64px;text-align:center}.entry button{padding:9px 12px}
+.prow{display:grid;grid-template-columns:28px minmax(0,1fr) 92px 40px;gap:8px;align-items:center;margin:6px 0}.prow input{width:100%}.prow span{color:var(--muted);text-align:right;font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.grid2 label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.rank1 td{color:var(--t1);font-weight:700}.pos{width:34px;color:var(--muted)}tr.me td{background:#1a2316}
+.pts-table td:first-child{font-weight:700;color:var(--lime);width:70px}
+#toast{position:fixed;bottom:15px;right:15px;background:#263d15;padding:14px;border-radius:10px;z-index:4;display:none}a{color:var(--lime)}
+dialog{background:var(--panel);color:#f3f7f2;border:1px solid var(--line);border-radius:14px;padding:20px;max-width:380px;width:92%}dialog::backdrop{background:#000a}dialog label{display:grid;gap:6px;margin:10px 0}#loginErr{color:#ff9b9b;min-height:1em}
+@media(max-width:600px){header{padding:10px 15px}main{padding:15px 12px calc(120px + env(safe-area-inset-bottom))}.hero{padding:20px}nav{position:fixed;bottom:0;left:0;right:0;z-index:3;background:#101510;padding:10px 12px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #000;display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:6px}nav button{font-size:13px;min-height:46px;padding:8px 2px}#toast{bottom:calc(110px + env(safe-area-inset-bottom));left:15px}.wave{grid-template-columns:1fr}td,th{padding:8px 4px}.hide-sm{display:none}}
+</style></head><body>
+<header><strong>LPC<span style="color:white"> / Series</span></strong><small id="mode">DEMO · LOCAL</small><button id="adminBtn" onclick="login()">Admin</button></header>
+<nav id="nav"></nav><main id="app"></main><div id="toast" role="status"></div>
+<dialog id="loginDlg"><form onsubmit="doLogin(event)"><h3>Admin sign in</h3><label>Email <input id="loginEmail" type="email" autocomplete="username" required></label><label>Password <input id="loginPass" type="password" autocomplete="current-password" required></label><p id="loginErr" role="alert"></p><div class="actions"><button class="primary" type="submit">Sign in</button><button type="button" onclick="$('loginDlg').close()">Cancel</button></div></form></dialog>
+<script src="config.js" onerror=""></script><script src="series-gen.js"></script><script>
+'use strict';
+// ---- state -------------------------------------------------------------------------------------
+// The series lives under payload.series of the same event_state row the main app uses, so no
+// database change is needed. Every save writes the whole payload back with a revision check.
+const cfg=window.LPC_CONFIG||{},online=!!(cfg.url&&cfg.key),LKEY='lpc-series-demo';
+const freshDiv=(id,name,start)=>({id,name,start,players:[],sched:null,scores:{}});
+const freshSeries=()=>({title:'LPC Rotation Series',date:'',courts:2,slotMin:12,rounds:6,divisions:[freshDiv('men',"Men's doubles",'09:00'),freshDiv('women',"Women's doubles",'11:45')],log:[]});
+let full={},revision=0,admin=!online,sess=null,busy=false,page='Schedule',divIdx=Number(localStorage.getItem('lpc-series-div')||0)||0,me=localStorage.getItem('lpc-series-me')||'',draft=null,generating=false;
+const S=()=>Object.assign(freshSeries(),full.series||{});
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').style.display='none',3500)}
+function local(){try{let d=JSON.parse(localStorage.getItem(LKEY));if(d)full=d}catch{}}
+async function api(path,method='GET',body,auth=false){let r=await fetch(cfg.url.replace(/\/$/,'')+path,{method,headers:{apikey:cfg.key,Authorization:'Bearer '+(auth?sess?.access:cfg.key),'Content-Type':'application/json',Prefer:'return=representation'},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok){let e=Error((await r.text()).slice(0,250));e.status=r.status;throw e}let t=await r.text();return t?JSON.parse(t):null}
+async function sync(){if(!online||busy)return;try{let rows=await api('/rest/v1/event_state?id=eq.lpc&select=payload,revision');if(rows.length&&!busy&&rows[0].revision>=revision){let changed=JSON.stringify(rows[0].payload.series)!==JSON.stringify(full.series);full=rows[0].payload||{};revision=rows[0].revision;if(changed&&!document.activeElement.matches('input,select,textarea'))render()}$('mode').textContent='LIVE · SYNCED'}catch(e){$('mode').textContent='LIVE · OFFLINE'}}
+// Apply fn to a copy of the series and save it.
+async function change(fn,what){if(!admin)return toast('Admin access required');if(busy)return false;busy=true;let oldFull=full,oldRev=revision;try{let ser=structuredClone(S());fn(ser);if(what)ser.log=[{t:Date.now(),by:sess?.email||(online?'admin':'demo'),what},...(ser.log||[])].slice(0,150);let next={...full,series:ser};if(online){let patch=()=>api('/rest/v1/event_state?id=eq.lpc&revision=eq.'+revision,'PATCH',{payload:next,revision:revision+1},true),res;try{await ensureToken();res=await patch()}catch(e){if(e.status!==401)throw e;await refreshToken(true);res=await patch()}if(!res.length)throw Error('Save rejected: someone else changed the event, or admin access was refused. Refresh and retry.');revision++;}full=next;if(!online)localStorage.setItem(LKEY,JSON.stringify(full));render();return true}catch(e){full=oldFull;revision=oldRev;toast(e.message);return false}finally{busy=false}}
+// ---- admin sign-in (same Supabase auth and admins table as the main app) ------------------------
+function saveSess(){try{sess?sessionStorage.setItem('lpc-admin',JSON.stringify(sess)):sessionStorage.removeItem('lpc-admin')}catch{}}
+function setSess(a,email){sess={access:a.access_token,refresh:a.refresh_token,exp:Date.now()+(a.expires_in||3600)*1000,email};saveSess()}
+async function refreshToken(force){if(!sess?.refresh)throw Error('Admin sign-in expired. Sign in again.');if(!force&&Date.now()<sess.exp-180000)return;try{let a=await api('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:sess.refresh});setSess(a,sess.email)}catch(e){if(e.status>=400&&e.status<500){sess=null;saveSess();admin=false;render();throw Error('Admin sign-in expired. Sign in again.')}throw e}}
+function ensureToken(){return refreshToken(false)}
+async function restoreAdmin(){try{sess=JSON.parse(sessionStorage.getItem('lpc-admin'));if(!sess)return;await refreshToken(true);let r=await api('/rest/v1/admins?select=user_id','GET',undefined,true);if(r.length){admin=true;render()}}catch{sess=null;saveSess()}}
+function login(){if(!online){admin=!admin;render();return}if(admin){admin=false;sess=null;saveSess();if(page==='Admin')page='Schedule';render();return}$('loginErr').textContent='';$('loginDlg').showModal();$('loginEmail').focus()}
+async function doLogin(ev){ev.preventDefault();let email=$('loginEmail').value.trim(),password=$('loginPass').value;if(!email||!password)return;$('loginErr').textContent='Signing in…';try{let a=await api('/auth/v1/token?grant_type=password','POST',{email,password});setSess(a,email);let r=await api('/rest/v1/admins?select=user_id','GET',undefined,true);if(!r.length)throw Error('Not an administrator');admin=true;$('loginPass').value='';$('loginDlg').close();render()}catch(e){sess=null;saveSess();$('loginErr').textContent=e.status===400?'Wrong email or password':e.message}}
+// ---- scoring -----------------------------------------------------------------------------------
+// Win by 4+ = 3.5, win by 1-3 = 3, loss by 1-3 = 1, loss by 4+ = 0. Games: winner 15, loser 0-14.
+const validGame=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&Math.max(x,y)===15&&Math.min(x,y)>=0&&Math.min(x,y)<=14;
+function personalPoints(own,opp){let d=own-opp;return d>=4?3.5:d>0?3:d>=-3?1:0}
+const fmtPts=v=>Number.isInteger(v)?String(v):v.toFixed(1);
+const div=()=>{let d=S().divisions;return d[Math.min(divIdx,d.length-1)]};
+const pname=(d,i)=>d.players[i]?.n||'Player '+(i+1);
+const tierChip=t=>`<span class="tier t${t}">T${t}</span>`;
+function sigOf(players){return players.map(p=>p.t).join('')}
+function standings(d){
+  let rows=d.players.map((p,i)=>({i,n:p.n,t:p.t,gp:0,w:0,l:0,pts:0,pf:0,pa:0,opp:{}}));
+  if(!d.sched)return rows;
+  d.sched.rounds.forEach((rd,ri)=>rd.matches.forEach((m,mi)=>{let sc=d.scores[ri+'-'+mi];if(!sc)return;
+    for(const [side,own,opp,others] of [[m.a,sc.x,sc.y,m.b],[m.b,sc.y,sc.x,m.a]])side.forEach(i=>{let r=rows[i];if(!r)return;r.gp++;own>opp?r.w++:r.l++;r.pts+=personalPoints(own,opp);r.pf+=own;r.pa+=opp;others.forEach(o=>{r.opp[o]=(r.opp[o]||0)+(own>opp?1:-1)})})}));
+  rows.forEach(r=>r.pd=r.pf-r.pa);
+  rows.sort((a,b)=>b.pts-a.pts||b.pd-a.pd||b.pf-a.pf||(b.opp[a.i]||0)-(a.opp[b.i]||0)||a.n.localeCompare(b.n));
+  // Rank shares a number only when every tiebreak is level.
+  rows.forEach((r,k)=>{let p=rows[k-1];r.rank=p&&p.pts===r.pts&&p.pd===r.pd&&p.pf===r.pf&&!(p.opp[r.i])?p.rank:k+1});
+  return rows;
+}
+function slotTime(d,ri,wave){let s=S(),[h,m]=(d.start||'09:00').split(':').map(Number),waves=d.sched?.waves||1,t=h*60+m+(ri*waves+wave)*(s.slotMin||12);return String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+function endTime(d){if(!d.sched)return '';return slotTime(d,d.sched.rounds.length,0)}
+// ---- pages -------------------------------------------------------------------------------------
+const tabs=()=>['Schedule','Standings','Format',...(admin?['Admin']:[])];
+function render(){
+  $('adminBtn').textContent=admin?(online?'Sign out':'Admin on'):'Admin';
+  if(!tabs().includes(page))page='Schedule';
+  $('nav').innerHTML=tabs().map(t=>`<button class="${t===page?'active':''}" onclick="go('${t}')">${t}</button>`).join('');
+  let html=page==='Schedule'?schedulePage():page==='Standings'?standingsPage():page==='Format'?formatPage():adminPage();
+  $('app').innerHTML=html;
+}
+function go(p){page=p;draft=null;render();scrollTo(0,0)}
+function divSwitch(){let d=S().divisions;return `<div class="seg" role="tablist">${d.map((x,i)=>`<button class="${i===divIdx?'active':''}" onclick="setDiv(${i})">${esc(x.name)}</button>`).join('')}</div>`}
+function setDiv(i){divIdx=i;localStorage.setItem('lpc-series-div',i);draft=null;render()}
+function heroBlock(){let s=S(),d=div();return `<section class="hero"><div class="tag">ROTATING PARTNERS · PERSONAL RANKING</div><h1>${esc(s.title)}</h1><p>${s.date?esc(s.date)+' · ':''}${s.rounds} rounds · new partner every round · games to 15 · ${s.courts} courts · ${s.slotMin}-minute games</p><div class="actions">${divSwitch()}</div>${d.sched?`<p style="margin:0">${esc(d.name)}: ${d.players.length} players, ${slotTime(d,0,0)}–${endTime(d)}</p>`:''}</section>`}
+function matchCard(d,ri,mi,m,nowKey){
+  let sc=d.scores[ri+'-'+mi],meI=me===''?-1:Number(me),mine=[...m.a,...m.b].includes(meI);
+  let side=(t,own,opp)=>`<div class="side ${sc&&own>opp?'win':''}"><div class="who">${t.map(i=>esc(pname(d,i))+tierChip(d.players[i]?.t)).join(' + ')}</div><b class="pts">${sc?own:''}</b></div>`;
+  let ptsNote=sc?`<small>${fmtPts(personalPoints(Math.max(sc.x,sc.y),Math.min(sc.x,sc.y)))} / ${fmtPts(personalPoints(Math.min(sc.x,sc.y),Math.max(sc.x,sc.y)))} pts</small>`:'';
+  let entry=admin?`<div class="entry"><input id="sx${ri}_${mi}" type="number" inputmode="numeric" min="0" max="15" value="${sc?sc.x:''}" aria-label="Top team score"><span>–</span><input id="sy${ri}_${mi}" type="number" inputmode="numeric" min="0" max="15" value="${sc?sc.y:''}" aria-label="Bottom team score"><button class="primary" onclick="saveScore(${ri},${mi})">Save</button>${sc?`<button class="danger" onclick="clearScore(${ri},${mi})">Clear</button>`:''}</div>`:'';
+  return `<div class="match ${mine?'me':''} ${nowKey===ri+'-'+m.wave&&!sc?'now':''}"><div class="match-meta"><span>Court ${m.court} · ${slotTime(d,ri,m.wave)}</span>${ptsNote}</div>${side(m.a,sc?.x,sc?.y)}${side(m.b,sc?.y,sc?.x)}${entry}</div>`;
+}
+function currentKey(d){if(!d.sched)return '';let first=null;d.sched.rounds.forEach((rd,ri)=>rd.matches.forEach((m,mi)=>{if(first==null&&!d.scores[ri+'-'+mi])first=ri+'-'+m.wave}));return first}
+function schedulePage(){
+  let d=div();
+  if(!d.sched)return heroBlock()+`<div class="notice">The ${esc(d.name)} schedule hasn't been generated yet.${admin?' Add players and generate it in Admin.':''}</div>`;
+  let nowKey=currentKey(d),meI=me===''?-1:Number(me);
+  let pick=`<label style="display:flex;gap:10px;align-items:center;margin:16px 0 0;color:var(--muted)">Highlight my games <select onchange="setMe(this.value)"><option value="">Nobody</option>${d.players.map((p,i)=>`<option value="${i}" ${i===meI?'selected':''}>${esc(p.n)}</option>`).join('')}</select></label>`;
+  let stale=sigOf(d.players)!==d.sched.sig?`<div class="notice warn">Players or tiers changed after this schedule was made. Regenerate it in Admin.</div>`:'';
+  let rounds=d.sched.rounds.map((rd,ri)=>{let waves=[];rd.matches.forEach((m,mi)=>{(waves[m.wave]=waves[m.wave]||[]).push(matchCard(d,ri,mi,m,nowKey))});
+    let done=rd.matches.filter((m,mi)=>d.scores[ri+'-'+mi]).length;
+    return `<section class="round"><div class="round-head"><h3>Round ${ri+1}</h3><small>${slotTime(d,ri,0)} · ${done}/${rd.matches.length} played</small></div>${waves.map(w=>`<div class="wave">${w.join('')}</div>`).join('')}${rd.sit.length?`<p class="sitout">Sitting out: ${rd.sit.map(i=>esc(pname(d,i))).join(', ')}</p>`:''}</section>`}).join('');
+  return heroBlock()+pick+stale+rounds;
+}
+function setMe(v){me=v;localStorage.setItem('lpc-series-me',v);render()}
+function standingsPage(){
+  let d=div(),rows=standings(d),meI=me===''?-1:Number(me);
+  if(!d.players.length)return heroBlock()+`<div class="notice">No players yet.</div>`;
+  let played=d.sched?Object.keys(d.scores).length:0,total=d.sched?d.sched.rounds.reduce((a,r)=>a+r.matches.length,0):0;
+  return heroBlock()+`<h2>${esc(d.name)} standings</h2><p>${played} of ${total} games played. Ranked by personal points, then point difference, points won and head-to-head.</p><section class="panel scroll" style="padding:6px 12px"><table><thead><tr><th class="pos">#</th><th>Player</th><th class="n">Pts</th><th class="n">GP</th><th class="n">W–L</th><th class="n">+/−</th><th class="n hide-sm">PF</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.rank===1&&played?'rank1':''} ${r.i===meI?'me':''}"><td class="pos">${r.rank}</td><td>${esc(r.n)}${tierChip(r.t)}</td><td class="n"><b>${fmtPts(r.pts)}</b></td><td class="n">${r.gp}</td><td class="n">${r.w}–${r.l}</td><td class="n">${r.pd>0?'+':''}${r.pd}</td><td class="n hide-sm">${r.pf}</td></tr>`).join('')}</tbody></table></section>`;
+}
+function formatPage(){let s=S();return `<section class="hero"><div class="tag">HOW IT WORKS</div><h1>Rotating partners, personal ranking</h1><p>Every player is placed in a tier: T1 strongest, T2 middle, T3 developing. You get a new partner every round, and every match is set up so both teams are equally strong on paper.</p></section>
+<section class="panel"><h3>Partners</h3><p>T1 never partners T1, and T3 never partners T3. Tier values are T1 = 3, T2 = 2, T3 = 1, and both teams in a match add up to the same total, for example T1+T3 against T2+T2. Nobody gets the same partner twice.</p></section>
+<section class="panel"><h3>Personal points per game</h3><table class="pts-table"><tbody><tr><td>3.5</td><td>Win by 4 points or more</td></tr><tr><td>3</td><td>Win by 1–3 points</td></tr><tr><td>1</td><td>Lose by 1–3 points</td></tr><tr><td>0</td><td>Lose by 4 points or more</td></tr></tbody></table><p>Both players on a team get the same points. Games are to 15 with sudden death at 14–14.</p></section>
+<section class="panel"><h3>Ranking and tiebreaks</h3><p>1. Personal points · 2. Point difference · 3. Points won · 4. Head-to-head (the game where the tied players were opponents) · 5. Referee's decision.</p></section>
+<section class="panel"><h3>Format</h3><p>${s.rounds} rounds per division on ${s.courts} courts, ${s.slotMin} minutes a game. If the number of players isn't a multiple of 4, a few players sit out each round in turn, mostly from T2.</p></section>`}
+// ---- admin -------------------------------------------------------------------------------------
+function adminPage(){
+  if(!admin)return '';let s=S(),d=div();
+  if(!draft||draft.id!==d.id)draft={id:d.id,players:d.players.map(p=>({...p}))};
+  while(draft.players.length<4)draft.players.push({n:'',t:2});
+  let tiers=draft.players.filter(p=>p.n.trim()).map(p=>p.t),chk=LPCGen.check(tiers);
+  let counts=`T1 ${chk.counts[1]} · T2 ${chk.counts[2]} · T3 ${chk.counts[3]} · ${chk.total} players${chk.sitOut?` · ${chk.sitOut} sit out each round`:''}`;
+  let scored=Object.keys(d.scores).length;
+  return `<div class="actions">${divSwitch()}</div>
+<section class="panel"><h3>Event</h3><div class="grid2"><label>Title<input id="evTitle" value="${esc(s.title)}"></label><label>Date<input id="evDate" value="${esc(s.date)}" placeholder="e.g. Sat 10 Jan 2027"></label><label>Rounds<input id="evRounds" type="number" min="3" max="10" value="${s.rounds}"></label><label>Courts<input id="evCourts" type="number" min="1" max="8" value="${s.courts}"></label><label>Minutes per game<input id="evSlot" type="number" min="5" max="40" value="${s.slotMin}"></label></div><div class="actions"><button class="primary" onclick="saveEvent()">Save event</button></div><small>Rounds and courts apply the next time a schedule is generated.</small></section>
+<section class="panel"><h3>${esc(d.name)}</h3><div class="grid2"><label>Division name<input id="dvName" value="${esc(d.name)}"></label><label>First game at<input id="dvStart" type="time" value="${esc(d.start)}"></label></div><div class="actions"><button onclick="saveDiv()">Save division</button></div></section>
+<section class="panel"><h3>Players and tiers</h3><p>${counts}</p>${chk.ok?'':`<div class="notice warn">${chk.errors.map(esc).join('<br>')}</div>`}
+<div id="plist">${draft.players.map((p,i)=>`<div class="prow"><span>${i+1}</span><input id="pn${i}" value="${esc(p.n)}" placeholder="Name" oninput="draftSet(${i},'n',this.value)"><select onchange="draftSet(${i},'t',Number(this.value))">${[1,2,3].map(t=>`<option value="${t}" ${p.t===t?'selected':''}>Tier ${t}</option>`).join('')}</select><button onclick="draftDel(${i})" aria-label="Remove">✕</button></div>`).join('')}</div>
+<div class="actions"><button onclick="draftAdd()">Add player</button><button class="primary" onclick="savePlayers()">Save players</button></div><small>Renaming a player keeps the schedule. Adding, removing or changing a tier needs a new schedule.</small></section>
+<section class="panel"><h3>Schedule</h3>${d.sched?`<p>Generated ${new Date(d.sched.at).toLocaleString()}: ${d.sched.rounds.length} rounds, ${d.sched.levelMatches?'every match level on tier strength':'some matches one tier point apart (tier sizes don\'t allow all level)'}, ${d.sched.repeatPartners} repeated partners, ${d.sched.repeatOpponents} repeated opponent pairs.</p>`:'<p>No schedule yet.</p>'}
+${scored?`<div class="notice warn">${scored} score(s) entered. Generating again clears all ${esc(d.name)} scores.</div>`:''}<div class="actions"><button class="primary" ${generating?'disabled':''} onclick="genSchedule()">${generating?'Generating…':d.sched?'Generate a new schedule':'Generate schedule'}</button></div></section>
+<section class="panel"><h3>Change history</h3>${(s.log||[]).slice(0,12).map(l=>`<div style="font-size:13px;padding:6px 0;border-top:1px solid var(--line)"><b>${esc(l.what)}</b> <small>${new Date(l.t).toLocaleString()} · ${esc(l.by)}</small></div>`).join('')||'<small>Nothing yet.</small>'}</section>`;
+}
+function draftSet(i,k,v){draft.players[i][k]=v;if(k==='t')render()}
+function draftAdd(){draft.players.push({n:'',t:2});render();setTimeout(()=>$('pn'+(draft.players.length-1))?.focus())}
+function draftDel(i){draft.players.splice(i,1);render()}
+async function saveEvent(){let r=+$('evRounds').value,c=+$('evCourts').value,m=+$('evSlot').value;if(!(r>=3&&r<=10&&c>=1&&c<=8&&m>=5&&m<=40))return toast('Check rounds (3–10), courts (1–8) and minutes (5–40)');await change(s=>{s.title=$('evTitle').value.trim()||'LPC Rotation Series';s.date=$('evDate').value.trim();s.rounds=r;s.courts=c;s.slotMin=m},'Event settings saved');toast('Saved')}
+async function saveDiv(){let n=$('dvName').value.trim(),st=$('dvStart').value;if(!n||!/^\d\d:\d\d$/.test(st))return toast('Enter a name and a start time');await change(s=>{let d=s.divisions[divIdx];d.name=n;d.start=st},'Division '+n+' saved');toast('Saved')}
+async function savePlayers(){let ps=draft.players.map(p=>({n:p.n.trim(),t:p.t})).filter(p=>p.n);let names=ps.map(p=>p.n.toLowerCase());if(new Set(names).size!==names.length)return toast('Two players have the same name');let d=div();
+  if(d.sched&&sigOf(ps)!==sigOf(d.players)&&Object.keys(d.scores).length&&!confirm('Changing players or tiers makes the current schedule out of date. Save anyway?'))return;
+  if(await change(s=>{s.divisions[divIdx].players=ps},d.name+': players saved ('+ps.length+')')){draft=null;render();toast('Players saved')}}
+async function genSchedule(){
+  let d=div(),s=S();if(draft&&JSON.stringify(draft.players.filter(p=>p.n.trim()).map(p=>({n:p.n.trim(),t:p.t})))!==JSON.stringify(d.players))return toast('Save players first');
+  let chk=LPCGen.check(d.players.map(p=>p.t));if(!chk.ok)return toast(chk.errors[0]);
+  if(Object.keys(d.scores).length&&!confirm('This clears all '+Object.keys(d.scores).length+' scores for '+d.name+'. Continue?'))return;
+  generating=true;render();
+  try{let best=null,seed=Math.floor(Math.random()*2**30);
+    for(let k=0;k<6;k++){await new Promise(r=>setTimeout(r,20));let g=LPCGen.generate(d.players,{rounds:s.rounds,courts:s.courts,restarts:1,iterations:25000,seed:seed+k*7919});if(!best||g.cost<best.cost)best=g}
+    let v=LPCGen.verify(d.players,best);if(!v.ok)throw Error('Schedule check failed: '+v.issues[0]);
+    let sched={at:Date.now(),sig:sigOf(d.players),rounds:best.rounds,waves:best.waves,levelMatches:best.levelMatches,repeatPartners:v.repeatPartners,repeatOpponents:v.repeatOpponents};
+    generating=false;await change(x=>{let dd=x.divisions[divIdx];dd.sched=sched;dd.scores={}},d.name+': schedule generated');toast('Schedule ready');
+  }catch(e){toast(e.message)}finally{generating=false;render()}
+}
+async function saveScore(ri,mi){let x=Number($('sx'+ri+'_'+mi).value),y=Number($('sy'+ri+'_'+mi).value);if($('sx'+ri+'_'+mi).value===''||$('sy'+ri+'_'+mi).value===''||!validGame(x,y))return toast('Winner 15, loser 0–14');let d=div();await change(s=>{s.divisions[divIdx].scores[ri+'-'+mi]={x,y,t:Date.now()}},`${d.name} R${ri+1} court ${d.sched.rounds[ri].matches[mi].court}: ${x}–${y}`)}
+async function clearScore(ri,mi){if(!confirm('Clear this score?'))return;let d=div();await change(s=>{delete s.divisions[divIdx].scores[ri+'-'+mi]},`${d.name} R${ri+1} score cleared`)}
+// ---- start -------------------------------------------------------------------------------------
+if(online){$('mode').textContent='LIVE · CONNECTING';restoreAdmin();sync().then(render);setInterval(sync,2500)}else local();
+render();
+</script></body></html>
